@@ -1,0 +1,48 @@
+info:
+  name: Products list
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/produtos"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        //console.log(bru.interpolate("{{mensagem}}"));
+        /*const limit = bru.getEnvVar("limit");
+        console.log(typeof limit);
+
+        console.log(170 === 170);
+        console.log(170 === "170");*/
+        console.log(bru.getProcessEnv('API_TOKEN'))
+    - type: tests
+      code: |-
+        /*test("Validate status 200 - Products list is ok", () => {
+          expect(res.status).to.equal(200);
+        });
+
+        test("Body contains list of products", () => {
+          expect(res.body).to.have.property('produtos');
+          expect(res.body.produtos).to.be.an('array');
+        });*/
+
+        test("Validate Headers: content-type is json", () => {
+          expect(res.headers['content-type']).to.include('application/json');
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.produtos
+      operator: isArray
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

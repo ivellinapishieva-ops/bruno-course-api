@@ -1,0 +1,25 @@
+info:
+  name: Update User
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/usuarios/{{userId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Fulano da Silva DeleteMe",
+        "email": "beltranoDel@qa.com.br",
+        "password": "testeEdited",
+        "administrador": "true"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

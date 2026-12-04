@@ -1,0 +1,72 @@
+info:
+  name: Create User
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/usuarios"
+  body:
+    type: json
+    data: |-
+      {
+        //"nome": "Fulano da Silva1234",
+        //"nome": "{{nameGenerated}}",
+        "nome": "{{$randomFullName}}",
+        //"email": "beltrano1234@qa.com.br",
+        //"email": "{{emailGenerated}}",
+        "email": "{{$randomEmail}}",
+        "password": "teste1234",
+        "administrador": "true"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        /*bru.setVar("emailGerado", bru.interpolate("{{$randomEmail}}"))
+        bru.setVar("emailGenerated", `qa.${Date.now()}@test.com`)
+
+        bru.setVar("nameGenerated", bru.interpolate("{{$randomFullName}}"))
+
+        console.log(bru.getVar("emailGenerated"))
+        console.log(bru.getVar("nameGenerated"))*/
+    - type: after-response
+      code: |-
+        bru.setVar("userId", res.body._id);
+
+        console.log(bru.getVar("userId"))
+    - type: tests
+      code: |-
+        /*test("Validate status 201 - user creation", () => {
+          expect(res.status).to.equal(201);
+        });
+
+        test("Body contains id", () => {
+          expect(res.body).to.have.property('_id');
+        });
+
+        test("Body contains message", () => {
+          expect(res.body.message).to.equal('Cadastro realizado com sucesso');
+        });*/
+
+        test("Response time is less than 10ms", () => {
+          expect(res.responseTime).to.be.below(10);
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body._id
+      operator: isDefined
+    - expression: res.body.message
+      operator: eq
+      value: Cadastro realizado com sucesso
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
