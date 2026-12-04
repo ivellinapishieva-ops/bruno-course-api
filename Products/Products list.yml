@@ -33,6 +33,12 @@ runtime:
         test("Validate Headers: content-type is json", () => {
           expect(res.headers['content-type']).to.include('application/json');
         });
+
+        test("Each product has a minimum price of $1 ", () =>  
+            { res.body.produtos.forEach((product) => {  
+            expect(product.preco).to.be.at.least(1);  
+        });  
+        })
   assertions:
     - expression: res.status
       operator: eq
