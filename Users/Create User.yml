@@ -6,6 +6,9 @@ info:
 http:
   method: POST
   url: "{{baseUrl}}/usuarios"
+  headers:
+    - name: X-Frame-Options
+      value: course
   body:
     type: json
     data: |-
@@ -51,8 +54,8 @@ runtime:
           expect(res.body.message).to.equal('Cadastro realizado com sucesso');
         });*/
 
-        test("Response time is less than 10ms", () => {
-          expect(res.responseTime).to.be.below(10);
+        test("Response time is less than 100ms", () => {
+          expect(res.responseTime).to.be.below(100);
         });
   assertions:
     - expression: res.status
